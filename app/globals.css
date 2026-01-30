@@ -2,18 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ===== Design system: AcadXL flagship tool ===== */
+/* ===== Design system: JEE Main Rank Predictor 2026 ===== */
 :root {
-  --color-primary: #004aad;
-  --color-primary-hover: #003d8f;
-  --color-primary-muted: rgba(0, 74, 173, 0.08);
-  --color-text: #111827;
-  --color-text-muted: #4b5563;
-  --color-border: #e5e7eb;
-  --color-border-light: #f3f4f6;
-  --card-radius: 12px;
-  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  --input-radius: 10px;
+  --color-primary: #2563EB;
+  --color-primary-hover: #1d4ed8;
+  --color-indigo: #4F46E5;
+  --color-primary-muted: rgba(37, 99, 235, 0.08);
+  --color-text: #0F172A;
+  --color-text-muted: #475569;
+  --color-border: #E5E7EB;
+  --color-border-light: #f1f5f9;
+  --card-radius: 1rem; /* rounded-2xl = 16px */
+  --card-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+  --input-radius: 0.75rem;
   --space-section: 2rem;
   --space-card: 1.5rem;
 }
@@ -39,19 +40,21 @@ body {
 }
 
 body {
-  background: #ffffff;
+  background: #F8FAFC;
   min-height: 100vh;
   padding: 0;
 }
 
-/* Typography scale: authoritative, readable */
+/* Typography: headings = Plus Jakarta Sans (700, 800), body = Inter */
 h1, .text-display {
+  font-family: var(--font-heading), 'Plus Jakarta Sans', system-ui, sans-serif;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;
 }
 
 h2, .text-title {
+  font-family: var(--font-heading), 'Plus Jakarta Sans', system-ui, sans-serif;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
@@ -61,16 +64,12 @@ a {
   text-decoration: none;
 }
 
-/* Hero: light grey with subtle dot grid (landing style) */
+/* Hero: page BG gradient per spec */
 .hero-pattern {
-  background-color: #f5f5f7;
-  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.9) 1px, transparent 0);
-  background-size: 24px 24px;
-}
-
-/* Form card gradient: white to pale purple/pink */
-.form-card-gradient {
-  background: linear-gradient(180deg, #ffffff 0%, #faf5fc 50%, #f8f0fa 100%);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.08), transparent 40%),
+    radial-gradient(circle at 80% 30%, rgba(99, 102, 241, 0.08), transparent 40%),
+    linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%);
 }
 
 /* Result: earned moment, smooth reveal */
@@ -98,28 +97,29 @@ a {
   animation: disclaimerFadeIn 0.2s ease-out;
 }
 
-/* Cards: restrained shadow, consistent radius */
+/* Cards: rounded-2xl, soft shadow */
 .acadxl-card {
-  border-radius: var(--card-radius);
-  box-shadow: var(--card-shadow);
-  border: 1px solid var(--color-border-light);
+  border-radius: 1rem;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+  border: 1px solid var(--color-border);
 }
 
-/* Primary button: calm confidence */
+/* Primary CTA: gradient blue, hover lift */
 .acadxl-btn-primary {
-  background: var(--color-primary);
+  background: linear-gradient(to right, #2563eb, #4f46e5);
   color: white;
   font-weight: 600;
   border-radius: var(--input-radius);
-  transition: background 0.2s ease, transform 0.05s ease;
+  transition: all 0.2s ease;
 }
 
 .acadxl-btn-primary:hover:not(:disabled) {
-  background: var(--color-primary-hover);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
 }
 
 .acadxl-btn-primary:active:not(:disabled) {
-  transform: scale(0.99);
+  transform: translateY(0);
 }
 
 @media (prefers-color-scheme: dark) {

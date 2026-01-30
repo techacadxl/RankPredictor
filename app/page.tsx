@@ -472,22 +472,22 @@ export default function Page() {
 
   return (
     <div className="min-h-screen hero-pattern text-[var(--color-text)] antialiased flex flex-col">
-      {/* Navbar: desktop horizontal, mobile hamburger */}
-      <nav className="border-b border-[var(--color-border)]/80 bg-white/95 backdrop-blur-md sticky top-0 z-20 shadow-sm">
+      {/* Sticky top navbar: left logo, right Home | Courses | Predict Rank (Primary) */}
+      <nav className="border-b border-[#E5E7EB] bg-white/95 backdrop-blur-md sticky top-0 z-20 shadow-sm">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="h-14 sm:h-16 flex items-center justify-between">
-            <a href="https://acadxl.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 shrink-0 py-2">
+            <a href="https://acadxl.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 shrink-0 py-2" aria-label="AcadXL Home">
               <img src={LOGO_URL} alt="AcadXL" className="h-7 sm:h-8 w-auto object-contain" width={100} height={32} />
             </a>
-            {/* Desktop links */}
-            <div className="hidden sm:flex items-center gap-6 text-sm">
-              <a href="https://acadxl.com" target="_blank" rel="noopener noreferrer" className="text-[var(--color-text-muted)] hover:text-[var(--color-primary)] transition-colors font-medium py-2">
+            {/* Desktop: Home | Courses | Predict Rank (Primary Button) */}
+            <div className="hidden sm:flex items-center gap-6 text-sm font-medium">
+              <a href="https://acadxl.com" target="_blank" rel="noopener noreferrer" className="text-[#475569] hover:text-[#2563EB] transition-colors py-2">
                 Home
               </a>
-              <a href="https://courses.acadxl.com" target="_blank" rel="noopener noreferrer" className="text-[var(--color-text-muted)] hover:text-[var(--color-primary)] transition-colors font-medium py-2">
+              <a href="https://courses.acadxl.com" target="_blank" rel="noopener noreferrer" className="text-[#475569] hover:text-[#2563EB] transition-colors py-2">
                 Courses
               </a>
-              <a href="#get-prediction" className="text-white bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] px-4 py-2 rounded-lg font-semibold text-sm transition-colors">
+              <a href="#get-prediction" className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-4 py-2.5 rounded-lg font-semibold text-sm shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200">
                 Predict Rank
               </a>
             </div>
@@ -495,7 +495,7 @@ export default function Page() {
             <button
               type="button"
               onClick={() => setNavOpen((o) => !o)}
-              className="sm:hidden flex items-center justify-center w-10 h-10 rounded-lg text-[var(--color-text)] hover:bg-[var(--color-border-light)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/20"
+              className="sm:hidden flex items-center justify-center w-10 h-10 rounded-lg text-[#0F172A] hover:bg-[#F1F5F9] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
               aria-expanded={navOpen}
               aria-label="Toggle menu"
             >
@@ -512,15 +512,15 @@ export default function Page() {
           </div>
           {/* Mobile dropdown */}
           {navOpen && (
-            <div className="sm:hidden py-3 border-t border-[var(--color-border)]/80">
+            <div className="sm:hidden py-3 border-t border-[#E5E7EB]">
               <div className="flex flex-col gap-1">
-                <a href="https://acadxl.com" target="_blank" rel="noopener noreferrer" onClick={() => setNavOpen(false)} className="px-3 py-3 rounded-lg text-[var(--color-text)] hover:bg-[var(--color-border-light)] font-medium">
+                <a href="https://acadxl.com" target="_blank" rel="noopener noreferrer" onClick={() => setNavOpen(false)} className="px-3 py-3 rounded-lg text-[#0F172A] hover:bg-[#F1F5F9] font-medium">
                   Home
                 </a>
-                <a href="https://courses.acadxl.com" target="_blank" rel="noopener noreferrer" onClick={() => setNavOpen(false)} className="px-3 py-3 rounded-lg text-[var(--color-text)] hover:bg-[var(--color-border-light)] font-medium">
+                <a href="https://courses.acadxl.com" target="_blank" rel="noopener noreferrer" onClick={() => setNavOpen(false)} className="px-3 py-3 rounded-lg text-[#0F172A] hover:bg-[#F1F5F9] font-medium">
                   Courses
                 </a>
-                <a href="#get-prediction" onClick={() => setNavOpen(false)} className="mx-3 mt-2 py-3 rounded-lg bg-[var(--color-primary)] text-white text-center font-semibold">
+                <a href="#get-prediction" onClick={() => setNavOpen(false)} className="mx-3 mt-2 py-3 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-center font-semibold">
                   Predict Rank
                 </a>
               </div>
@@ -532,75 +532,73 @@ export default function Page() {
       {/* Two-column layout. Mobile: branding → form+rank → course. Desktop: left (branding+course), right (form+rank) */}
       <main className="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 py-10 lg:py-14 min-h-0">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] lg:grid-rows-[auto_auto] gap-10 lg:gap-14 items-start">
-          {/* LEFT: Branding only — mobile order 1, desktop col 1 row 1 */}
+          {/* LEFT: Pill badge, heading (2026 gradient), subtitle, two feature cards (hoverable) */}
           <div className="lg:sticky lg:top-24 space-y-8 order-1 lg:col-start-1 lg:row-start-1">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/90 border border-[var(--color-border)] px-4 py-2 text-xs font-medium text-[var(--color-text-muted)] shadow-sm">
-              <svg className="w-4 h-4 text-[var(--color-primary)] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
+            <div className="inline-flex items-center gap-2 rounded-full bg-white border border-[#E5E7EB] px-4 py-2 text-xs font-medium text-[#475569] shadow-sm">
+              <svg className="w-4 h-4 text-[#2563EB] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
               </svg>
-              Shift-wise normalization • Clear confidence bands
+              Shift-wise normalization · Clear confidence bands
             </div>
             <div>
-              <h1 className="text-display text-3xl sm:text-4xl lg:text-[2.5rem] tracking-tight text-[var(--color-text)]">
-                JEE Main <br />Rank Predictor{" "}
-                <span className="text-[var(--color-primary)]">2026</span>
+              <h1 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-[#0F172A]">
+                JEE Main <br />
+                Rank Predictor{" "}
+                <span className="bg-gradient-to-r from-[#2563EB] to-[#4F46E5] bg-clip-text text-transparent">2026</span>
               </h1>
-              <p className="mt-4 text-[15px] sm:text-base text-[var(--color-text-muted)] max-w-md leading-relaxed">
+              <p className="mt-4 text-[15px] sm:text-base text-[#475569] max-w-md leading-relaxed">
                 A modern, shift-aware estimate of rank and percentile— designed to help you understand where you stand, fast.
               </p>
             </div>
             <div className="hidden sm:grid gap-4 sm:grid-cols-1">
-              <div className="acadxl-card bg-white p-5 flex gap-4">
-                <div className="shrink-0 w-10 h-10 rounded-lg bg-[var(--color-primary)]/10 flex items-center justify-center">
-                  <svg className="w-5 h-5 text-[var(--color-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+              <div className="rounded-2xl bg-white p-5 flex gap-4 shadow-[0_20px_40px_rgba(15,23,42,0.08)] border border-[#E5E7EB] transition-all duration-200 hover:shadow-xl hover:-translate-y-0.5">
+                <div className="shrink-0 w-10 h-10 rounded-lg bg-[#2563EB]/10 flex items-center justify-center">
+                  <svg className="w-5 h-5 text-[#2563EB]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
                 </div>
                 <div>
-                  <h3 className="text-title text-[15px] text-[var(--color-text)]">Know where you stand</h3>
-                  <p className="text-sm text-[var(--color-text-muted)] mt-1 leading-relaxed">Shift-wise difficulty normalization to keep comparisons fair.</p>
+                  <h3 className="font-heading font-semibold text-[15px] text-[#0F172A]">Know where you stand</h3>
+                  <p className="text-sm text-[#475569] mt-1 leading-relaxed">Shift-wise difficulty normalization to keep comparisons fair.</p>
                 </div>
               </div>
-              <div className="acadxl-card bg-white p-5 flex gap-4">
-                <div className="shrink-0 w-10 h-10 rounded-lg bg-indigo-500/10 flex items-center justify-center">
-                  <svg className="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              <div className="rounded-2xl bg-white p-5 flex gap-4 shadow-[0_20px_40px_rgba(15,23,42,0.08)] border border-[#E5E7EB] transition-all duration-200 hover:shadow-xl hover:-translate-y-0.5">
+                <div className="shrink-0 w-10 h-10 rounded-lg bg-[#4F46E5]/10 flex items-center justify-center">
+                  <svg className="w-5 h-5 text-[#4F46E5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                 </div>
                 <div>
-                  <h3 className="text-title text-[15px] text-[var(--color-text)]">Simple & transparent</h3>
-                  <p className="text-sm text-[var(--color-text-muted)] mt-1 leading-relaxed">Clear results with a confidence range, not a single scary number.</p>
+                  <h3 className="font-heading font-semibold text-[15px] text-[#0F172A]">Simple & transparent</h3>
+                  <p className="text-sm text-[#475569] mt-1 leading-relaxed">Clear results with a confidence range, not a single scary number.</p>
                 </div>
               </div>
             </div>
-            
-            <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--color-text-muted)]">
+
+            <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#475569]">
               <li className="flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden />
                 Trusted by JEE aspirants
               </li>
               <li className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-primary)]" aria-hidden />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" aria-hidden />
                 Based on shift analysis
               </li>
             </ul>
           </div>
 
-          {/* RIGHT: Form + Rank/Percentile — mobile order 2, desktop col 2 spanning 2 rows */}
+          {/* RIGHT: Prediction form card (glassmorphism-lite) */}
           <div className="space-y-6 min-w-0 order-2 lg:col-start-2 lg:row-start-1 lg:row-span-2" id="get-prediction">
-            <section className="acadxl-card form-card-gradient overflow-hidden border-[var(--color-border-light)]">
+            <section className="rounded-2xl shadow-[0_20px_40px_rgba(15,23,42,0.08)] backdrop-blur-xl bg-white/90 border border-[#E5E7EB] overflow-hidden">
               <div className="p-6 sm:p-8 space-y-6">
                 <div className="flex items-start justify-between gap-2">
-                  <h2 className="text-title text-lg text-[var(--color-text)]">Get your prediction</h2>
-                  {/* <button type="button" className="shrink-0 w-6 h-6 rounded-full border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)] hover:bg-[var(--color-border-light)] transition-colors" aria-label="More info">
-                    <span className="text-xs font-semibold">i</span>
-                  </button> */}
+                  <h2 className="font-heading font-semibold text-lg text-[#0F172A]">Get your prediction</h2>
                 </div>
-                <p className="text-sm text-[var(--color-text-muted)]">Choose your shift, enter marks, and see an instant estimate.</p>
+                <p className="text-sm text-[#475569]">Choose your shift, enter marks, and see an instant estimate.</p>
                 <div className="space-y-2">
-                  <label htmlFor="shift-select" className="block text-sm font-medium text-[var(--color-text)]">
+                  <label htmlFor="shift-select" className="block text-sm font-medium text-[#0F172A]">
                     Select your shift
                   </label>
                   <select
                     id="shift-select"
                     aria-label="Exam shift"
-                    className="w-full min-h-[48px] px-4 py-3 border border-[var(--color-border)] rounded-[var(--input-radius)] bg-white text-[var(--color-text)] font-medium focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/20 focus:border-[var(--color-primary)] transition-all"
+                    className="w-full min-h-[48px] px-4 py-3 border border-[#E5E7EB] rounded-xl bg-white text-[#0F172A] font-medium focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB] transition-all"
                     value={selectedShiftId}
                     onChange={(e) => {
                       setSelectedShiftId(e.target.value)
@@ -616,16 +614,15 @@ export default function Page() {
                   </select>
                   {selectedShift && (
                     <div className="flex flex-wrap items-center gap-2 pt-1">
-                      {/* <span className="text-xs text-[var(--color-text-muted)]">Normalization factor: 1.02</span> */}
-                      <span className="text-xs text-[var(--color-text-muted)]">Max marks: 300</span>
-                      <span className={`text-xs font-semibold px-3 py-1.5 rounded-lg ml-auto ${difficultyBadgeClass(selectedShift.difficulty)}`}>
+                      <span className="text-xs text-[#475569]">Max marks: 300</span>
+                      <span className={`text-xs font-semibold px-3 py-1.5 rounded-full ml-auto ${difficultyBadgeClass(selectedShift.difficulty)}`}>
                         {selectedShift.difficulty}
                       </span>
                     </div>
                   )}
                 </div>
                 <div className="space-y-2">
-                  <label htmlFor="marks-input" className="block text-sm font-medium text-[var(--color-text)]">
+                  <label htmlFor="marks-input" className="block text-sm font-medium text-[#0F172A]">
                     Your marks (0-300)
                   </label>
                   <input
@@ -636,14 +633,14 @@ export default function Page() {
                     max={300}
                     step={1}
                     placeholder="100"
-                    className="w-full min-h-[48px] px-4 py-3 text-base font-medium border border-[var(--color-border)] rounded-[var(--input-radius)] bg-white text-[var(--color-text)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/20 focus:border-[var(--color-primary)] placeholder:text-[var(--color-text-muted)]/70 transition-all"
+                    className="w-full min-h-[48px] px-4 py-3 text-base font-medium border border-[#E5E7EB] rounded-xl bg-white text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB] placeholder:text-[#475569]/70 transition-all"
                     value={marksInput}
                     onChange={(e) => {
                       setMarksInput(e.target.value)
                       setResult(null)
                     }}
                   />
-                  <p className="text-xs italic text-[var(--color-text-muted)]">Tip: if you&apos;re unsure, enter your expected score to explore ranges.</p>
+                  <p className="text-xs text-[#475569]">Tip: if you&apos;re unsure, enter your expected score to explore ranges.</p>
                   {!isMarksValid && marksInput !== "" && (
                     <p className="text-sm text-red-600 font-medium" role="alert">
                       Enter a number between 0 and 300.
@@ -654,16 +651,21 @@ export default function Page() {
                   type="button"
                   onClick={handlePredict}
                   disabled={!selectedShift || !isMarksValid || isCalculating}
-                  className="acadxl-btn-primary w-full min-h-[52px] py-3 text-base disabled:bg-gray-300 disabled:cursor-not-allowed disabled:transform-none focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30 focus:ring-offset-2"
+                  className="w-full min-h-[52px] py-3 text-base font-semibold rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 disabled:bg-gray-300 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none focus:outline-none focus:ring-2 focus:ring-[#2563EB]/30 focus:ring-offset-2 inline-flex items-center justify-center gap-2"
                   aria-busy={isCalculating}
                 >
                   {isCalculating ? (
-                    <span className="inline-flex items-center justify-center gap-2">
+                    <>
                       <span className="w-5 h-5 border-2 border-white/40 border-t-white rounded-full animate-spin" aria-hidden />
                       Calculating…
-                    </span>
+                    </>
                   ) : (
-                    "Predict my rank →"
+                    <>
+                      Predict my rank
+                      <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                      </svg>
+                    </>
                   )}
                 </button>
               </div>
