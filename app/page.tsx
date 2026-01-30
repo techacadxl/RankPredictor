@@ -549,7 +549,7 @@ export default function Page() {
                 A modern, shift-aware estimate of rank and percentile— designed to help you understand where you stand, fast.
               </p>
             </div>
-            <div className="grid gap-4 sm:grid-cols-1">
+            <div className="hidden sm:grid gap-4 sm:grid-cols-1">
               <div className="acadxl-card bg-white p-5 flex gap-4">
                 <div className="shrink-0 w-10 h-10 rounded-lg bg-[var(--color-primary)]/10 flex items-center justify-center">
                   <svg className="w-5 h-5 text-[var(--color-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
