@@ -1,9 +1,16 @@
 import type { Metadata } from 'next'
+import { Inter } from 'next/font/google'
 import './globals.css'
 
+const inter = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-body',
+})
+
 export const metadata: Metadata = {
-  title: 'JEE Rank Predictor 2025',
-  description: 'Predict your JEE Main 2025 rank based on your marks',
+  title: 'JEE Main Rank Predictor 2026 | AcadXL',
+  description: 'Accurate, shift-wise rank & percentile prediction for JEE Main 2026. Trusted by AcadXL faculty.',
 }
 
 export default function RootLayout({
@@ -12,7 +19,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={inter.variable}>
       <body>{children}</body>
     </html>
   )

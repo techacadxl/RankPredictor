@@ -1,26 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Design system: AcadXL flagship tool ===== */
+:root {
+  --color-primary: #004aad;
+  --color-primary-hover: #003d8f;
+  --color-primary-muted: rgba(0, 74, 173, 0.08);
+  --color-text: #111827;
+  --color-text-muted: #4b5563;
+  --color-border: #e5e7eb;
+  --color-border-light: #f3f4f6;
+  --card-radius: 12px;
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --input-radius: 10px;
+  --space-section: 2rem;
+  --space-card: 1.5rem;
+}
+
 * {
   box-sizing: border-box;
   padding: 0;
   margin: 0;
 }
 
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 html,
 body {
   max-width: 100vw;
   overflow-x: hidden;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: var(--font-body), 'Segoe UI', system-ui, sans-serif;
+  color: var(--color-text);
+  line-height: 1.6;
 }
 
 body {
-  background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+  background: #ffffff;
   min-height: 100vh;
-  color: #333;
-  padding: 20px;
+  padding: 0;
+}
+
+/* Typography scale: authoritative, readable */
+h1, .text-display {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+h2, .text-title {
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 a {
   color: inherit;
   text-decoration: none;
+}
+
+/* Hero: light grey with subtle dot grid (landing style) */
+.hero-pattern {
+  background-color: #f5f5f7;
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.9) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Form card gradient: white to pale purple/pink */
+.form-card-gradient {
+  background: linear-gradient(180deg, #ffffff 0%, #faf5fc 50%, #f8f0fa 100%);
+}
+
+/* Result: earned moment, smooth reveal */
+@keyframes resultFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result-fade-in {
+  animation: resultFadeIn 0.35s ease-out;
+}
+
+@keyframes disclaimerFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.disclaimer-fade-in {
+  animation: disclaimerFadeIn 0.2s ease-out;
+}
+
+/* Cards: restrained shadow, consistent radius */
+.acadxl-card {
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--color-border-light);
+}
+
+/* Primary button: calm confidence */
+.acadxl-btn-primary {
+  background: var(--color-primary);
+  color: white;
+  font-weight: 600;
+  border-radius: var(--input-radius);
+  transition: background 0.2s ease, transform 0.05s ease;
+}
+
+.acadxl-btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.acadxl-btn-primary:active:not(:disabled) {
+  transform: scale(0.99);
 }
 
 @media (prefers-color-scheme: dark) {
